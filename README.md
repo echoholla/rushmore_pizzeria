@@ -3,14 +3,14 @@
 ## 🔍 Project Overview
 The **Rushmore Pizzeria** project simulates a real-world data system for a chain of pizza restaurants. It demonstrates the complete workflow of a data engineer — from **database design** and **data generation** to **logging**, **error handling**, and **business analytics** using SQL.
 
-The goal o this project is to create a fully functional **cloud database** system designed to replicate a real pizza restaurant's operations from ingredients to menu item, customers, and thousands of orders. it is populated with synthetic business data to analyze key business metrics such as total revenue, customer spending, and order trends.
+The goal of this project is to create a fully functional **cloud database** system designed to replicate a real pizza restaurant's operations from ingredients to menu item, customers, and thousands of orders. it is populated with synthetic business data to analyze key business metrics such as total revenue, customer spending, and order trends.
 
 
 ## 🧠 Project Architecture
 
 **Architecture Summary**
 1. **Cloud PostgreSQL Database (on Azure):**  
-A managed PostgreSQL instance hosted on Azure serves as the central data store. It contains all business data (stores, customers, orders, menu items, ingredients, etc.) This is where all generated data is stored, queried and analysed.
+A managed PostgreSQL instance hosted on Azure serves as the central data store. It contains all business data (stores, customers, orders, menu items, ingredients, etc.) This is where all generated data is stored, queried and analysed. 
 
 2. **Python Scripts (Data Generation and Processing):**  
  `populate.py` — This acts as the engine of the system:
@@ -33,11 +33,16 @@ Together, these scripts form the application layer that powers the entire data p
 
 3. **Secure Configuration using .env File:**  
 This Securely stores database credentials using `dotenv`. A .env file is ideal for environmental variables.
-To ensure security and best practices, PostgreSQL database credentials was stored in a **.env file** and used the python-dotenv library to load them at runtime. This approach prevents exposing sensitive credentials in the code and allows easy reconfiguration if the database connection changes. This allows the script to read connection details without hardcoding sensitive data. A .gitignore file ensures .env is never pushed to GitHub. An example showing .env file is in image-1.png.
-![alt text](image-1.png)
+To ensure security and best practices, PostgreSQL database credentials was stored in a **.env file** and used the python-dotenv library to load them at runtime. This approach prevents exposing sensitive credentials in the code and allows easy reconfiguration if the database connection changes. This allows the script to read connection details without hardcoding sensitive data. A .gitignore file ensures .env is never pushed to GitHub.
 
 **pgAdmin:**  
-This was used for verifying data and performing analytics visualization. This is where we create our Schema 
+This was used for verifying data and performing analytics visualization. This is where we create our Schema
+
+**Data Modelling**
+7 tables was modelled and created for stores, customers, menu-items, ingredients, item-ingredients, order and order-items and we normalize using 3NF. This helped avoid duplicate data, update anomalies and mixed responsibilities in one table 
+
+3NF =“Each table represents one thing, and every non-key column depends only on the primary key.”
+[This is a ERD of the database schema](ERD.drawio.pdf)
 
 ## How to Run the Python Script
 Before running the python script, required dependencies were installed. 
